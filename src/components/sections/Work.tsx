@@ -90,7 +90,7 @@ function FeaturedWorkCard({ item, labels }: { item: WorkItem; labels: CardLabels
   const [open, setOpen] = useState(false)
 
   return (
-    <article
+    <article id={`work-${item.id}`}
       className={`work-card work-card-featured${open ? ' is-open' : ''}`}
     >
       <div style={{ padding: '28px 28px 24px' }}>
@@ -180,7 +180,7 @@ function MediumWorkCard({ item, labels }: { item: WorkItem; labels: CardLabels }
   const [open, setOpen] = useState(false)
 
   return (
-    <article className={`work-card${open ? ' is-open' : ''}`}>
+    <article id={`work-${item.id}`} className={`work-card${open ? ' is-open' : ''}`}>
       <div style={{ padding: '20px 22px 18px' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '10px', gap: '8px' }}>
           <span style={{ fontSize: '12px', color: 'var(--c-text2)', fontWeight: 500 }}>{item.type}</span>
@@ -229,7 +229,7 @@ function MediumWorkCard({ item, labels }: { item: WorkItem; labels: CardLabels }
 /* ── Compact card (no accordion, dense) ─────────────────── */
 function CompactWorkCard({ item }: { item: WorkItem }) {
   return (
-    <article className="card card-interactive" style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <article id={`work-${item.id}`} className="card card-interactive" style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
         <span style={{ fontSize: '11.5px', color: 'var(--c-text2)', fontWeight: 500 }}>{item.type.split(' · ')[0]}</span>
         <span style={{ fontFamily: 'var(--ff-mono)', fontSize: '10px', color: 'var(--c-text2)', fontWeight: 500 }}>{item.year}</span>

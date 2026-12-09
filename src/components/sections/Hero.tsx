@@ -1,164 +1,61 @@
+import { ArrowRight, BookOpen, Briefcase, Code2, FlaskConical, GraduationCap, Network } from 'lucide-react'
 import { useLang } from '../../context/LangContext'
 import { Button } from '../ui/Button'
-import profilePic from '../../assets/profilepic.jpeg'
 
 export function Hero() {
-  const { t } = useLang()
-  const h = t.hero
-
+  const { t, lang } = useLang()
+  const fr = lang === 'fr'
+  const nodes = [
+    { label: fr ? 'Recherche' : 'Research', detail: 'Prompt patterns · DSL', href: '#research', Icon: FlaskConical, kind: 'research' },
+    { label: fr ? 'Développement' : 'Engineering', detail: 'Web · AI systems', href: '#work', Icon: Code2, kind: 'engineering' },
+    { label: fr ? 'Enseignement' : 'Teaching', detail: 'IFT1005 · UdeM', href: '#experience', Icon: GraduationCap, kind: 'teaching' },
+    { label: fr ? 'Expérience' : 'Experience', detail: 'Bell · iA · UdeM', href: '#experience', Icon: Briefcase, kind: 'experience' },
+  ]
   return (
-    <section
-      id="home"
-      style={{ paddingTop: '60px', minHeight: '88vh', display: 'flex', alignItems: 'center' }}
-    >
-      <div className="container" style={{ width: '100%', paddingTop: '48px', paddingBottom: '48px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: '56px', alignItems: 'start' }} className="hero-grid">
-
-          {/* ── Left ── */}
-          <div>
-            {/* Role title — plain body text, not uppercase mono */}
-            <p className="hero-1" style={{
-              fontSize: '13px',
-              fontWeight: 500,
-              color: 'var(--c-accent)',
-              marginBottom: '16px',
-              letterSpacing: '0',
-            }}>
-              {h.eyebrow}
-            </p>
-
-            <h1 className="hero-2" style={{
-              fontFamily: 'var(--ff-body)',
-              fontSize: 'clamp(36px, 3.6vw, 50px)', fontWeight: 800,
-              letterSpacing: '-0.03em', lineHeight: 1.05,
-              color: 'var(--c-text)', marginBottom: '18px',
-            }}>
-              {h.name}
-            </h1>
-
-            <div className="hero-3" style={{ borderTop: '1px solid var(--c-border)', marginBottom: '18px' }} />
-
-            <p className="hero-3" style={{
-              fontSize: 'clamp(15px, 1.4vw, 18px)',
-              color: 'var(--c-text)', lineHeight: 1.5, fontWeight: 400,
-              maxWidth: '500px', marginBottom: '12px',
-            }}>
-              {h.positioning}
-            </p>
-
-            <p className="hero-4" style={{
-              fontSize: '14px', color: 'var(--c-text2)', lineHeight: 1.72, fontWeight: 400,
-              maxWidth: '480px', marginBottom: '28px',
-            }}>
-              {h.bio}
-            </p>
-
-            <div className="hero-5" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
-              <Button variant="fill" haptic href="#work">{h.cta_work}</Button>
-              <Button variant="outline" href="#research">{h.cta_research}</Button>
-              <Button variant="outline" haptic href={t.contact.resumeFile}>{h.cta_cv}</Button>
-              <Button variant="outline" href="#contact">{h.cta_contact}</Button>
+    <section id="home" className="pattern-hero">
+      <div className="container">
+        <div className="pattern-hero-grid">
+          <div className="pattern-intro">
+            <p className="pattern-eyebrow"><Network size={17} aria-hidden="true" /> PATTERN LAB <span> / </span> {fr ? 'MONTRÉAL, QC' : 'MONTRÉAL, QC'}</p>
+            <h1>{t.hero.name}<span>.</span></h1>
+            <p className="pattern-role">{fr ? 'Développeuse logicielle · Chercheuse à la maîtrise' : 'Software developer · MSc researcher'}</p>
+            <p className="pattern-lead">{fr ? "Je conçois des logiciels et des systèmes d’IA en reliant recherche, ingénierie et besoins réels." : 'I build software and AI systems by connecting research, engineering and real-world needs.'}</p>
+            <p className="pattern-bio">{fr ? "De la modélisation des prompts et des langages spécifiques aux applications web et à l’automatisation." : 'From modeling prompt patterns and domain-specific languages to building web applications and automating workflows.'}</p>
+            <div className="pattern-actions">
+              <Button href="#work" haptic>{t.hero.cta_work} <ArrowRight size={16} aria-hidden="true" /></Button>
+              <Button href={t.contact.resumeFile} variant="outline" haptic>{t.hero.cta_cv}</Button>
             </div>
-
-            {/* University line — small, plain, not uppercase mono */}
-            <p className="hero-6" style={{
-              fontSize: '12px',
-              color: 'var(--c-text2)',
-              fontWeight: 400,
-              letterSpacing: '0',
-            }}>
-              {t.meta.uni}
-            </p>
+            <p className="pattern-affiliation"><BookOpen size={15} aria-hidden="true" /> {t.meta.uni}</p>
           </div>
-
-          {/* ── Right: photo note + project artifact ── */}
-          <div className="hero-4" style={{ paddingTop: '4px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div className="hero-photo card" style={{
-              display: 'flex', flexDirection: 'column',
-              background: 'var(--c-surf)', overflow: 'hidden',
-            }}>
-              <img
-                src={profilePic}
-                alt="Vennila Sooben"
-                className="hero-photo-img"
-                style={{
-                  width: '100%',
-                  height: 'clamp(230px, 30vw, 280px)',
-                  objectFit: 'cover',
-                  objectPosition: 'center 20%',
-                  display: 'block',
-                  flexShrink: 0,
-                }}
-              />
-              <div style={{
-                borderTop: '1px solid var(--c-border)',
-                padding: '10px 16px',
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                flexShrink: 0,
-              }}>
-                <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--c-text)' }}>Vennila Sooben</span>
-                <span className="meta-label">Montréal</span>
-              </div>
+          <div className="pattern-visual">
+            <div className="pattern-graph" aria-label={fr ? 'Explorer mes domaines de travail' : 'Explore my areas of work'}>
+              <svg className="pattern-edges" viewBox="0 0 540 320" preserveAspectRatio="none" aria-hidden="true">
+                <ellipse cx="270" cy="160" rx="230" ry="126" fill="none" stroke="currentColor" strokeDasharray="2 8" opacity=".24" />
+                <path d="M270 160 C215 160 215 70 115 70 M270 160 C325 160 325 70 425 70 M270 160 C215 160 215 250 115 250 M270 160 C325 160 325 250 425 250" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                <circle cx="270" cy="160" r="66" fill="none" stroke="currentColor" strokeDasharray="2 7" opacity=".45" />
+              </svg>
+              <div className="pattern-center"><Network size={32} strokeWidth={1.5} aria-hidden="true" /><span>Pattern Lab</span></div>
+              {nodes.map(({ label, detail, href, Icon, kind }) => (
+                <a key={kind} className={'pattern-node pattern-node--' + kind} href={href}>
+                  <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+                  <span><strong>{label}</strong><small>{detail}</small></span>
+                </a>
+              ))}
             </div>
-
-            <div className="hero-current-card card">
-              <div className="panel-header">
-                {/* "Currently" label — natural-case, matches panel context */}
-                <span style={{
-                  fontSize: '10.5px',
-                  fontWeight: 500,
-                  color: 'var(--c-text2)',
-                  letterSpacing: '0',
-                }}>
-                  {h.currently_label}
-                </span>
-              </div>
-              <div style={{ padding: '16px 20px' }}>
-                <p style={{ fontSize: '13.5px', color: 'var(--c-text2)', lineHeight: 1.65, marginBottom: '14px', fontWeight: 400 }}>
-                  {h.currently_prose}
-                </p>
-                {/* <pre className="snippet-artifact" style={{
-                  fontFamily: 'var(--ff-mono)',
-                  fontSize: '11px',
-                  color: 'var(--c-text2)',
-                  background: 'var(--c-bg2)',
-                  border: '1px solid var(--c-border)',
-                  borderRadius: 'var(--r-sm)',
-                  padding: '10px 14px',
-                  lineHeight: 1.6,
-                  overflow: 'auto',
-                  margin: 0,
-                }}>
-                  {h.artifact}
-                </pre> */}
-              </div>
-            </div>
+            <p className="pattern-graph-caption">{fr ? 'Des domaines distincts, des idées connectées.' : 'Distinct disciplines. Connected ideas.'}</p>
           </div>
         </div>
-
-        {/* Bottom meta bar */}
-        <div style={{
-          borderTop: '1px solid var(--c-border)', paddingTop: '14px', marginTop: '12px',
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        }}>
-          <span className="meta-label">{t.meta.name}</span>
-          <span className="meta-label">Montréal, 2026</span>
+        <div className="pattern-focus">
+          {[
+            { Icon: Network, name: fr ? 'Ingénierie dirigée par les modèles' : 'Model-driven engineering', detail: 'Taxonomies · Graphs · DSLs' },
+            { Icon: Code2, name: fr ? 'Développement logiciel' : 'Software development', detail: 'TypeScript · Python · Vue' },
+            { Icon: FlaskConical, name: fr ? 'IA appliquée' : 'Applied AI', detail: 'LLMs · RAG · Agents' },
+            { Icon: GraduationCap, name: fr ? 'Enseignement' : 'Teaching', detail: 'Web development · IFT1005' },
+          ].map(({ Icon, name, detail }) => (
+            <div className="pattern-focus-item" key={name}><Icon size={25} strokeWidth={1.5} aria-hidden="true" /><div><strong>{name}</strong><small>{detail}</small></div></div>
+          ))}
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 860px) {
-          .hero-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 36px !important; }
-          .hero-grid > * { min-width: 0 !important; }
-          .hero-5 { width: 100% !important; }
-          .hero-photo-img { height: 300px !important; object-position: center 15% !important; }
-          .hero-photo, .hero-current-card { max-width: 440px !important; }
-        }
-        @media (max-width: 480px) {
-          .hero-photo-img { height: 220px !important; }
-          .hero-photo, .hero-current-card { max-width: 100% !important; }
-        }
-      `}</style>
     </section>
   )
 }
