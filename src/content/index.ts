@@ -229,10 +229,19 @@ const en: Content = {
     items: [
       {
         company: 'iA Financial Group',
-        role: 'Strategic Process & Automation Analyst',
-        period: 'May 2026 to present',
+        role: 'Automation & Reporting Intern — VPTI',
+        period: 'Fall 2026 to present',
         loc: 'Montréal, QC',
         current: true,
+        summary: 'Developing business automation solutions and Power BI reporting in collaboration with cross-functional teams.',
+        tags: ['Power BI', 'Workflow Automation', 'Cross-team Collaboration'],
+      },
+      {
+        company: 'iA Financial Group',
+        role: 'Strategic Process & Automation Analyst',
+        period: 'May–August 2026',
+        loc: 'Montréal, QC',
+        current: false,
         summary:
           'Designed and built a Power Apps catalog that gave executive assistants a central place to discover and launch reusable Power Platform automations, while supporting strategic process analysis and workflow automation.',
         tags: ['Power Apps', 'Microsoft Power Platform', 'Process Analysis', 'Workflow Automation'],
@@ -240,9 +249,9 @@ const en: Content = {
       {
         company: 'Draft & Goal / MITACS',
         role: 'Research Intern, Prompt Engineering',
-        period: '2026 to present',
+        period: 'January–August 2026',
         loc: 'Montréal, QC',
-        current: true,
+        current: false,
         summary:
           'Analyzing approximately 55,000 real-world prompts to surface structural patterns and intent types. Using that work to shape PromptSpec.',
         tags: ['Research', 'NLP', 'Prompt Engineering', 'Python'],
@@ -260,9 +269,9 @@ const en: Content = {
       {
         company: 'Université de Montréal',
         role: 'Teaching Assistant, Web Development',
-        period: '2024 to 2025',
+        period: 'January 2024 to present',
         loc: 'Montréal, QC',
-        current: false,
+        current: true,
         summary:
           'Supporting undergraduate students in web development coursework covering HTML, CSS, JavaScript, accessibility, and responsive design.',
         tags: ['Teaching', 'HTML/CSS', 'JavaScript', 'Accessibility'],
@@ -293,7 +302,7 @@ const en: Content = {
       {
         degree: 'B.Sc. Computer Science',
         institution: 'Université de Montréal',
-        period: '2022 to 2025',
+        period: 'September 2022–December 2024',
         detail: 'Software engineering and AI.',
       },
     ],
@@ -734,10 +743,19 @@ const fr: Content = {
     items: [
       {
         company: 'iA Groupe Financier',
-        role: 'Analyste, processus stratégiques et automatisation',
-        period: 'Mai 2026 à présent',
+        role: 'Stagiaire, automatisation et rapports — VPTI',
+        period: 'Automne 2026 à présent',
         loc: 'Montréal, QC',
         current: true,
+        summary: 'Développement de solutions d’automatisation et de rapports Power BI en collaboration avec des équipes multidisciplinaires.',
+        tags: ['Power BI', 'Automatisation', 'Collaboration interéquipes'],
+      },
+      {
+        company: 'iA Groupe Financier',
+        role: 'Analyste, processus stratégiques et automatisation',
+        period: 'Mai–août 2026',
+        loc: 'Montréal, QC',
+        current: false,
         summary:
           'Conception et développement d’un catalogue Power Apps offrant aux adjointes et adjoints de direction un point central pour découvrir et lancer des automatisations Power Platform réutilisables, en soutien à l’analyse stratégique de processus et à l’automatisation.',
         tags: ['Power Apps', 'Microsoft Power Platform', 'Analyse de processus', 'Automatisation'],
@@ -745,9 +763,9 @@ const fr: Content = {
       {
         company: 'Draft & Goal / MITACS',
         role: 'Stagiaire de recherche, ingénierie des prompts',
-        period: '2026 à présent',
+        period: 'Janvier–août 2026',
         loc: 'Montréal, QC',
-        current: true,
+        current: false,
         summary:
           'Analyse d\'environ 55 000 prompts réels pour identifier des patrons structurels et des types d\'intention. Utilisation de ce travail pour orienter PromptSpec.',
         tags: ['Recherche', 'TALN', 'Ingénierie prompts', 'Python'],
@@ -765,9 +783,9 @@ const fr: Content = {
       {
         company: 'Université de Montréal',
         role: 'Auxiliaire d\'enseignement, développement web',
-        period: '2024 à 2025',
+        period: 'Janvier 2024 à présent',
         loc: 'Montréal, QC',
-        current: false,
+        current: true,
         summary:
           'Accompagnement des étudiants de premier cycle dans les cours de développement web : HTML, CSS, JavaScript, accessibilité et design responsive.',
         tags: ['Enseignement', 'HTML/CSS', 'JavaScript', 'Accessibilité'],
@@ -798,7 +816,7 @@ const fr: Content = {
       {
         degree: 'B.Sc. Informatique',
         institution: 'Université de Montréal',
-        period: '2022 à 2025',
+        period: 'Septembre 2022–décembre 2024',
         detail: 'Génie logiciel et IA.',
       },
     ],
